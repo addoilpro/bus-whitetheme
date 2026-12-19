@@ -9,30 +9,30 @@
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-box-sizing:border-box; }
   html, body { height:100%; overflow:hidden; }
-  body { background:#fdfdf7; color:#141414; font-family:"Noteworthy","Chalkboard SE","PingFang HK","PingFang TC",sans-serif; padding:14px 20px; }
+  body { background:#fdfdf7; color:#141414; font-family:"Noteworthy","Chalkboard SE","PingFang HK","PingFang TC",sans-serif; padding:10px 16px; }
   #top { display:-webkit-flex; display:flex; -webkit-justify-content:space-between; justify-content:space-between; -webkit-align-items:center; align-items:center; border-bottom:3px solid #141414; padding-bottom:10px; }
-  #clock { font-size:64px; font-weight:700; line-height:1; letter-spacing:2px; }
+  #clock { font-size:54px; font-weight:700; line-height:1; letter-spacing:2px; }
   #date { font-size:20px; color:#444; margin-top:5px; }
   #weather { text-align:right; }
-  #temp { font-size:52px; font-weight:700; line-height:1; }
+  #temp { font-size:44px; font-weight:700; line-height:1; }
   #temp small { font-size:20px; color:#555; }
-  #verdict { font-size:23px; font-weight:700; margin-top:6px; }
-  #tips { display:-webkit-flex; display:flex; margin-top:12px; }
-  .tip { -webkit-flex:1; flex:1; background:#fff; border:2.5px solid #141414; border-radius:255px 15px 225px 15px/15px 225px 15px 255px; padding:9px 16px; margin-right:10px; font-size:22px; text-align:center; }
+  #verdict { font-size:20px; font-weight:700; margin-top:6px; }
+  #tips { display:-webkit-flex; display:flex; margin-top:9px; }
+  .tip { -webkit-flex:1; flex:1; background:#fff; border:2.5px solid #141414; border-radius:255px 15px 225px 15px/15px 225px 15px 255px; padding:7px 12px; margin-right:10px; font-size:20px; text-align:center; }
   .tip:last-child { margin-right:0; }
   .tip b { text-decoration:underline; }
   .tip.warn { background:#141414; color:#fdfdf7; }
-  #cols { display:-webkit-flex; display:flex; margin-top:14px; }
+  #cols { display:-webkit-flex; display:flex; margin-top:10px; }
   .col { -webkit-flex:1; flex:1; min-width:0; }
   .col.left { margin-right:14px; }
-  .stop h2 { font-size:25px; font-weight:700; margin-bottom:8px; }
+  .stop h2 { font-size:22px; font-weight:700; margin-bottom:6px; }
   .stop h2 .doodle { vertical-align:-4px; margin-right:6px; }
-  .route { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; background:#fff; border:2.5px solid #141414; border-radius:15px 225px 15px 255px/225px 15px 255px 15px; padding:8px 16px; margin-bottom:8px; }
-  .badge { font-size:36px; font-weight:700; width:104px; -webkit-flex-shrink:0; flex-shrink:0; }
-  .dest { font-size:22px; -webkit-flex:1; flex:1; min-width:0; line-height:1.25; }
+  .route { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; background:#fff; border:2.5px solid #141414; border-radius:15px 225px 15px 255px/225px 15px 255px 15px; padding:6px 12px; margin-bottom:6px; }
+  .badge { font-size:31px; font-weight:700; width:88px; -webkit-flex-shrink:0; flex-shrink:0; }
+  .dest { font-size:20px; white-space:nowrap; overflow:hidden; -webkit-flex:1; flex:1; min-width:0; line-height:1.25; }
   .dest small { display:block; font-size:14px; color:#666; }
   .etas { text-align:right; white-space:nowrap; -webkit-flex-shrink:0; flex-shrink:0; }
-  .eta1 { font-size:38px; font-weight:700; line-height:1.05; }
+  .eta1 { font-size:33px; font-weight:700; line-height:1.05; }
   .eta1.soon { background:#141414; color:#fdfdf7; border-radius:12px; padding:0 10px; }
   .eta1 small { font-size:18px; font-weight:400; color:#666; }
   .eta1.soon small { color:#fdfdf7; }
@@ -92,13 +92,13 @@
 <script>
 // ES5 only: iPad mini 2 (iOS 12 Safari)
 var ROUTES = [
-  { stop:'A', co:'kmb', route:'52X',  dir:'O', dest:'往 旺角（柏景灣）', url:'https://data.etabus.gov.hk/v1/transport/kmb/eta/ED9E5ACF98190E5C/52X/1' },
-  { stop:'A', co:'kmb', route:'234A', dir:'O', dest:'往 荃灣西站',       url:'https://data.etabus.gov.hk/v1/transport/kmb/eta/ED9E5ACF98190E5C/234A/1' },
-  { stop:'A', co:'kmb', route:'234B', dir:'I', dest:'往 荃灣西站',       url:'https://data.etabus.gov.hk/v1/transport/kmb/eta/ED9E5ACF98190E5C/234B/1' },
-  { stop:'A', co:'ctb', route:'952',  dir:'O', dest:'往 銅鑼灣（摩頓台）', url:'https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/002618/952' },
+  { stop:'A', co:'kmb', route:'52X',  dir:'O', dest:'往 旺角', url:'https://data.etabus.gov.hk/v1/transport/kmb/eta/ED9E5ACF98190E5C/52X/1' },
+  { stop:'A', co:'kmb', route:'234A', dir:'O', dest:'往 荃灣西',       url:'https://data.etabus.gov.hk/v1/transport/kmb/eta/ED9E5ACF98190E5C/234A/1' },
+  { stop:'A', co:'kmb', route:'234B', dir:'I', dest:'往 荃灣西',       url:'https://data.etabus.gov.hk/v1/transport/kmb/eta/ED9E5ACF98190E5C/234B/1' },
+  { stop:'A', co:'ctb', route:'952',  dir:'O', dest:'往 銅鑼灣', url:'https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/002618/952' },
   { stop:'A', co:'kmb', route:'A38',  dir:'O', dest:'往 機場',           url:'https://data.etabus.gov.hk/v1/transport/kmb/eta/1684F750FEB1342E/A38/1' },
   { stop:'B', co:'kmb', route:'52X',  dir:'I', dest:'往 屯門市中心',     url:'https://data.etabus.gov.hk/v1/transport/kmb/eta/B47C12A965D7B481/52X/1' },
-  { stop:'B', co:'ctb', route:'952',  dir:'I', dest:'往 屯門（置樂花園）', url:'https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/002619/952' }
+  { stop:'B', co:'ctb', route:'952',  dir:'I', dest:'往 屯門置樂', url:'https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/002619/952' }
 ];
 
 function getJSON(url, cb) {
